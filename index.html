@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f4efe6">
+  <meta name="theme-color" content="#060a16">
   <link rel="icon" type="image/png" href="https://upload.wikimedia.org/wikipedia/en/thumb/b/be/Thambiluvil_Central_College_crest.png/250px-Thambiluvil_Central_College_crest.png?v=3">
   <link rel="shortcut icon" type="image/png" href="https://upload.wikimedia.org/wikipedia/en/thumb/b/be/Thambiluvil_Central_College_crest.png/250px-Thambiluvil_Central_College_crest.png?v=3">
   <link rel="apple-touch-icon" href="https://upload.wikimedia.org/wikipedia/en/thumb/b/be/Thambiluvil_Central_College_crest.png/250px-Thambiluvil_Central_College_crest.png?v=3">
@@ -11,11 +11,17 @@
   <title>TMMV Robotics — People. Ideas. Machines.</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=robot3d-5">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=Chakra+Petch:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=tech-2">
   <script src="script.js" defer></script>
+  <script src="assets/three.min.js" defer></script>
+  <script src="hero3d.js?v=1" defer></script>
+  <script src="fx.js?v=1" defer></script>
 </head>
-<body>
+<body class="theme-dark">
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+  <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="preloader" id="preloader" aria-label="Loading TMMV Robotics">
     <div class="preloader-mark"><span></span><span></span><span></span><span></span></div>
     <p class="preloader-name">TMMV<span> / </span>ROBOTICS</p>
@@ -90,6 +96,16 @@
     </section>
 
     <div class="intro-strip"><div class="wrap intro-strip-inner"><span data-i18n="ourWorld">OUR WORLD</span><p data-i18n="introStrip">Curious minds. Practical skills. Shared discoveries.</p><span class="strip-mark">✳</span></div></div>
+
+
+    <div class="marquee" aria-hidden="true"><div class="marquee-track"><span>ROBOTICS</span><i>✳</i><span>PROGRAMMING</span><i>✳</i><span>ENGINEERING</span><i>✳</i><span>ESP32</span><i>✳</i><span>SENSORS</span><i>✳</i><span>TEAMWORK</span><i>✳</i><span>CURIOSITY</span><i>✳</i><span>BUILD · TEST · IMPROVE</span><i>✳</i><span>ROBOTICS</span><i>✳</i><span>PROGRAMMING</span><i>✳</i><span>ENGINEERING</span><i>✳</i><span>ESP32</span><i>✳</i><span>SENSORS</span><i>✳</i><span>TEAMWORK</span><i>✳</i><span>CURIOSITY</span><i>✳</i><span>BUILD · TEST · IMPROVE</span><i>✳</i></div></div>
+
+    <section class="stats-section wrap" aria-label="TMMV Robotics at a glance">
+      <div class="stat"><b data-count="8">0</b><span>TEAM MEMBERS</span></div>
+      <div class="stat"><b data-count="3">0</b><span>FOCUS AREAS</span></div>
+      <div class="stat"><b data-count="4">0</b><span>CORE VALUES</span></div>
+      <div class="stat"><b data-count="1">0</b><span>ICT EXPO</span></div>
+    </section>
 
     <section class="section about-section wrap" id="about">
       <div class="section-aside"><span class="section-number">01</span><span class="vertical-label">WHO WE ARE</span></div>

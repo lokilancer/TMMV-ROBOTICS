@@ -83,11 +83,11 @@
       themeButton.querySelector(".theme-icon").textContent = dark ? "☀" : "☾";
     }
     const metaTheme = document.querySelector('meta[name="theme-color"]');
-    if (metaTheme) metaTheme.content = dark ? "#20211d" : "#f4efe6";
+    if (metaTheme) metaTheme.content = dark ? "#060a16" : "#eef3fa";
     try { localStorage.setItem("tmmv-theme", theme); } catch (_) {}
   }
-  let savedTheme = "light";
-  try { savedTheme = localStorage.getItem("tmmv-theme") || "light"; } catch (_) {}
+  let savedTheme = "dark";
+  try { savedTheme = localStorage.getItem("tmmv-theme") || "dark"; } catch (_) {}
   setTheme(savedTheme);
   themeButton?.addEventListener("click", () => setTheme(document.body.classList.contains("theme-dark") ? "light" : "dark"));
 
