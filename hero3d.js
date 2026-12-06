@@ -247,10 +247,28 @@
   modes.innerHTML = '<button type="button" data-mode="robot" aria-pressed="true">ROBOT</button><button type="button" data-mode="car" aria-pressed="false">REAL CAR</button>';
   host.appendChild(modes);
   function setMode(m, byUser) {
-    mode = m; if (byUser) manual = true;
+    mode = m; if (byUser) manual = true; host.classList.toggle("mode-car", m === "car");
     Array.prototype.forEach.call(modes.children, function (b) { b.setAttribute("aria-pressed", b.dataset.mode === m ? "true" : "false"); });
   }
   modes.addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) setMode(b.dataset.mode, true); });
+  // paint picker (visible in real-car mode)
+  var paintBox = document.createElement("div");
+  paintBox.className = "hero3d-paint";
+  paintBox.setAttribute("role", "group"); paintBox.setAttribute("aria-label", "Car paint colour");
+  var swatches = [["Cyan", 0x14b4d6], ["Violet", 0x7c5cff], ["Crimson", 0xe11d48], ["Lime", 0x84cc16], ["Amber", 0xf59e0b], ["Pearl", 0xe8eef7]];
+  swatches.forEach(function (sw, i) {
+    var b = document.createElement("button"); b.type = "button"; b.title = sw[0]; b.setAttribute("aria-label", sw[0] + " paint");
+    b.style.setProperty("--sw", "#" + ("000000" + sw[1].toString(16)).slice(-6)); b.setAttribute("aria-pressed", i === 0 ? "true" : "false");
+    b.addEventListener("click", function () { setPaint(sw[1], i); });
+    paintBox.appendChild(b);
+  });
+  host.appendChild(paintBox);
+  function setPaint(hex, idx) {
+    paint.color.setHex(hex);
+    if (idx == null) idx = swatches.findIndex(function (x) { return x[1] === hex; });
+    Array.prototype.forEach.call(paintBox.children, function (b, k) { b.setAttribute("aria-pressed", k === idx ? "true" : "false"); });
+  }
+  window.TMMV3D = { setMode: function (m) { setMode(m, true); }, setPaint: function (hex) { setPaint(hex); }, swatches: swatches };
   // soft-light rig for the physical materials
   scene.add(new THREE.AmbientLight(0xffffff, 0.35));
   var key = new THREE.DirectionalLight(0xffffff, 2.2); key.position.set(4, 7, 3); scene.add(key);

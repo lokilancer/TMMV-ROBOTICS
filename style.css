@@ -678,3 +678,62 @@ body:not(.theme-dark) .cursor-ring{mix-blend-mode:normal;border-color:#0b8fb8}
 .hero3d-modes button:hover{color:#e8f1ff}
 .hero3d-modes button[aria-pressed="true"]{background:#22d3ee;color:#03101a;font-weight:700}
 @media(max-width:460px){.hero3d-caption{font-size:8px;padding:6px 8px}.hero3d-modes button{padding:6px 7px;font-size:8px}}
+
+
+/* ==========================================================
+   v5 — features: command palette, section dots, back-to-top,
+   toast, paint picker, skip link
+   ========================================================== */
+.skip-link{position:fixed;left:12px;top:-60px;z-index:3000;background:var(--orange);color:#03101a;font:600 13px var(--mono);padding:10px 14px;border-radius:4px;transition:top .2s}
+.skip-link:focus{top:12px;outline:2px solid #fff}
+
+/* paint picker */
+.hero3d-paint{position:absolute;left:14px;bottom:13px;z-index:5;display:flex;gap:8px;padding:7px 9px;border:1px solid #22d3ee55;background:#050913e6;opacity:0;pointer-events:none;transform:translateY(6px);transition:opacity .35s,transform .35s}
+.mode-car .hero3d-paint{opacity:1;pointer-events:auto;transform:none}
+.hero3d-paint button{width:18px;height:18px;border-radius:50%;border:2px solid #ffffff33;background:var(--sw);cursor:pointer;padding:0;box-shadow:0 0 10px var(--sw);transition:transform .2s,border-color .2s}
+.hero3d-paint button:hover{transform:scale(1.2)}
+.hero3d-paint button[aria-pressed="true"]{border-color:#fff;transform:scale(1.18)}
+
+/* section dots */
+.section-dots{position:fixed;right:14px;top:50%;z-index:900;transform:translate(14px,-50%);display:flex;flex-direction:column;gap:14px;opacity:0;pointer-events:none;transition:opacity .4s,transform .4s}
+.section-dots.show{opacity:1;pointer-events:auto;transform:translate(0,-50%)}
+.section-dots a{position:relative;display:block;width:11px;height:11px;border-radius:50%;border:1.5px solid var(--orange);background:transparent;transition:background .25s,box-shadow .25s,transform .25s}
+.section-dots a.on{background:var(--orange);box-shadow:0 0 12px var(--orange);transform:scale(1.25)}
+.section-dots a span{position:absolute;right:22px;top:50%;transform:translate(6px,-50%);white-space:nowrap;font:10px var(--mono);letter-spacing:1.2px;text-transform:uppercase;color:var(--ink);background:var(--white);border:1px solid var(--line);padding:5px 9px;border-radius:4px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+.section-dots a:hover span,.section-dots a:focus-visible span{opacity:1;transform:translate(0,-50%)}
+@media(max-width:900px){.section-dots{display:none}}
+
+/* back to top + command hint */
+.to-top,.cmdk-hint{position:fixed;z-index:900;border:1px solid #22d3ee77;background:#050913e6;color:#22d3ee;cursor:pointer;backdrop-filter:blur(8px);box-shadow:0 0 22px #22d3ee33;transition:opacity .3s,transform .3s,background .2s,color .2s}
+.to-top{right:16px;bottom:64px;width:42px;height:42px;border-radius:50%;font-size:18px;opacity:0;pointer-events:none;transform:translateY(10px)}
+.to-top.show{opacity:1;pointer-events:auto;transform:none}
+.to-top:hover,.cmdk-hint:hover{background:#22d3ee;color:#03101a}
+body:not(.theme-dark) .to-top,body:not(.theme-dark) .cmdk-hint{background:#fffffff2;color:#0b8fb8;border-color:#0b8fb8}
+.cmdk-hint{right:16px;bottom:16px;height:36px;padding:0 12px;border-radius:99px;font:600 11px var(--mono);letter-spacing:1px}
+@media(max-width:560px){.cmdk-hint{display:none}.to-top{bottom:16px}}
+
+/* command palette */
+.cmdk{position:fixed;inset:0;z-index:3500;display:flex;align-items:flex-start;justify-content:center;padding:12vh 16px 16px;background:#02050dcc;backdrop-filter:blur(8px);animation:cmdk-in .18s ease-out}
+.cmdk[hidden]{display:none}
+@keyframes cmdk-in{from{opacity:0}to{opacity:1}}
+.cmdk-box{width:min(620px,100%);border:1.5px solid transparent;border-radius:16px;overflow:hidden;color:#e8f1ff;
+  background:linear-gradient(160deg,#0c1731,#070d1f) padding-box,conic-gradient(from var(--ang),#22d3ee,#8b6bff 30%,#ff4fa3 50%,#22d3ee00 62%,#22d3ee) border-box;animation:spin-ang 8s linear infinite;box-shadow:0 40px 120px -20px #22d3ee66}
+.cmdk-top{display:flex;align-items:center;gap:12px;padding:16px 18px;border-bottom:1px solid #22d3ee26}
+.cmdk-icon{color:#22d3ee;font-size:18px}
+.cmdk-input{flex:1;background:transparent;border:0;outline:0;color:#e8f1ff;font:500 16px var(--sans,DM Sans),system-ui,sans-serif;min-width:0}
+.cmdk-input::placeholder{color:#7f93b4}
+.cmdk-top kbd{font:10px var(--mono);color:#8fa3c4;border:1px solid #22d3ee44;border-radius:4px;padding:3px 6px}
+.cmdk-list{list-style:none;margin:0;padding:8px;max-height:min(50vh,380px);overflow:auto}
+.cmdk-list li{display:grid;grid-template-columns:96px 1fr auto;gap:10px;align-items:center;padding:11px 12px;border-radius:9px;cursor:pointer;font-size:14px}
+.cmdk-list li .g{font:10px var(--mono);letter-spacing:1px;text-transform:uppercase;color:#22d3ee}
+.cmdk-list li .h{font:10px var(--mono);color:#7f93b4}
+.cmdk-list li[aria-selected="true"]{background:linear-gradient(90deg,#22d3ee1f,#8b6bff14);box-shadow:inset 3px 0 0 #22d3ee}
+.cmdk-empty{display:block!important;color:#8fa3c4;text-align:center;cursor:default!important}
+.cmdk-foot{display:flex;gap:18px;padding:10px 18px;border-top:1px solid #22d3ee26;font:10px var(--mono);color:#7f93b4;letter-spacing:.6px}
+@media(max-width:560px){.cmdk{padding-top:8vh}.cmdk-list li{grid-template-columns:1fr auto}.cmdk-list li .g{display:none}.cmdk-foot{display:none}}
+body.cmdk-open{overflow:hidden}
+
+/* toast */
+.toast{position:fixed;left:50%;bottom:26px;z-index:4000;transform:translate(-50%,20px);opacity:0;pointer-events:none;padding:11px 18px;border-radius:99px;font:12px var(--mono);letter-spacing:.6px;color:#03101a;background:#22d3ee;box-shadow:0 10px 40px -8px #22d3ee99;transition:opacity .3s,transform .3s}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){.cmdk,.cmdk-box{animation:none!important}}
