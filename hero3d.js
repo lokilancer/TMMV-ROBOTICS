@@ -1,5 +1,5 @@
 // TMMV Robotics — hero 3D animation (three.js)
-// A wireframe robot car that explodes into parts, re-assembles, then scans.
+// A wireframe robot car that explodes into parts, re-assembles, scans, then renders into a realistic car.
 (function () {
   "use strict";
   var host = document.querySelector(".art-stage");
@@ -117,6 +117,144 @@
   var dots = new THREE.Points(pGeo, new THREE.PointsMaterial({ color: CYAN, size: 0.05, transparent: true, opacity: 0.7, depthWrite: false }));
   scene.add(dots);
 
+
+  // ---------- realistic 3D car (procedural, PBR) ----------
+  renderer.localClippingEnabled = true;
+  var real = new THREE.Group();
+  scene.add(real);
+
+  // studio environment for reflections: soft boxes + brand-coloured strips
+  var envTex = (function () {
+    var es = new THREE.Scene();
+    es.add(new THREE.Mesh(new THREE.SphereGeometry(40, 32, 16), new THREE.MeshBasicMaterial({ color: 0x1b3d70, side: THREE.BackSide })));
+    function panel(w, h, x, y, z, c, k) {
+      var m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(c).multiplyScalar(k), side: THREE.DoubleSide }));
+      m.position.set(x, y, z); m.lookAt(0, 0, 0); es.add(m);
+    }
+    panel(26, 16, 0, 22, 0, 0xffffff, 4.5);      // overhead softbox
+    panel(4, 22, -24, 6, 6, 0x22d3ee, 5);        // cyan strip
+    panel(4, 22, 24, 6, -8, 0x8b6bff, 5);        // violet strip
+    panel(18, 5, 0, 5, 26, 0xbfeaff, 2);         // front fill
+    panel(14, 3, 0, 1, -26, 0xff4fa3, 2.2);      // pink kicker
+    var pm = new THREE.PMREMGenerator(renderer);
+    var t = pm.fromScene(es, 0.03).texture; pm.dispose(); return t;
+  })();
+
+  var paint = new THREE.MeshPhysicalMaterial({ color: 0x14b4d6, metalness: 0.72, roughness: 0.2, clearcoat: 1, clearcoatRoughness: 0.04, envMap: envTex, envMapIntensity: 1.9 });
+  var glassMat = new THREE.MeshPhysicalMaterial({ color: 0x050b16, metalness: 0.95, roughness: 0.04, clearcoat: 1, envMap: envTex, envMapIntensity: 1.8 });
+  var tireMat = new THREE.MeshStandardMaterial({ color: 0x0a0b10, roughness: 0.85, metalness: 0.1, envMap: envTex, envMapIntensity: 0.3 });
+  var rimMat = new THREE.MeshStandardMaterial({ color: 0xdfe8f2, roughness: 0.2, metalness: 0.9, envMap: envTex, envMapIntensity: 3.2 });
+  var trimMat = new THREE.MeshStandardMaterial({ color: 0x06080d, roughness: 0.6, metalness: 0.4, envMap: envTex, envMapIntensity: 0.5 });
+
+  // body: side profile extruded across the width
+  var bs = new THREE.Shape();
+  bs.moveTo(-2.15, 0.32); bs.lineTo(2.1, 0.32);
+  bs.quadraticCurveTo(2.3, 0.34, 2.3, 0.52);
+  bs.quadraticCurveTo(2.3, 0.7, 2.05, 0.75);
+  bs.lineTo(1.02, 0.83);
+  bs.quadraticCurveTo(0.6, 0.9, 0.2, 1.2);
+  bs.quadraticCurveTo(-0.3, 1.3, -0.8, 1.17);
+  bs.quadraticCurveTo(-1.4, 1.0, -1.85, 0.84);
+  bs.lineTo(-2.1, 0.82);
+  bs.quadraticCurveTo(-2.27, 0.8, -2.27, 0.6);
+  bs.lineTo(-2.27, 0.45);
+  bs.quadraticCurveTo(-2.27, 0.32, -2.15, 0.32);
+  var bodyGeo = new THREE.ExtrudeGeometry(bs, { depth: 1.5, bevelEnabled: true, bevelThickness: 0.16, bevelSize: 0.13, bevelSegments: 6, curveSegments: 28 });
+  bodyGeo.translate(0, 0, -0.75);
+  real.add(new THREE.Mesh(bodyGeo, paint));
+
+  // glass canopy (slightly proud of the roof/screens) + side windows poking through the doors
+  var gs = new THREE.Shape();
+  gs.moveTo(1.0, 0.85); gs.quadraticCurveTo(0.6, 0.92, 0.2, 1.215);
+  gs.quadraticCurveTo(-0.3, 1.315, -0.8, 1.185);
+  gs.quadraticCurveTo(-1.4, 1.02, -1.72, 0.88); gs.lineTo(-1.6, 0.85); gs.lineTo(1.0, 0.85);
+  var canopy = new THREE.Mesh(new THREE.ExtrudeGeometry(gs, { depth: 1.34, bevelEnabled: true, bevelThickness: 0.05, bevelSize: 0.05, bevelSegments: 3, curveSegments: 20 }), glassMat);
+  canopy.geometry.translate(0, 0, -0.67); canopy.position.y = 0.012; real.add(canopy);
+  var ws = new THREE.Shape();
+  ws.moveTo(0.92, 0.88); ws.lineTo(0.24, 1.14); ws.quadraticCurveTo(-0.3, 1.24, -0.76, 1.12); ws.lineTo(-1.5, 0.9); ws.lineTo(0.92, 0.88);
+  var sideWin = new THREE.Mesh(new THREE.ExtrudeGeometry(ws, { depth: 1.98, bevelEnabled: false }), glassMat);
+  sideWin.geometry.translate(0, 0, -0.99); real.add(sideWin);
+
+  // lower skirt, splitter and diffuser
+  var skirt = new THREE.Mesh(new THREE.BoxGeometry(3.7, 0.07, 1.95), trimMat); skirt.position.set(0, 0.3, 0); real.add(skirt);
+  var splitter = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.04, 1.9), trimMat); splitter.position.set(2.2, 0.31, 0); real.add(splitter);
+  var diffuser = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.1, 1.6), trimMat); diffuser.position.set(-2.2, 0.36, 0); real.add(diffuser);
+  // rear spoiler
+  var spoiler = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.05, 1.7), paint); spoiler.position.set(-2.12, 1.0, 0); real.add(spoiler);
+  [-0.55, 0.55].forEach(function (z) { var st = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.2, 0.05), trimMat); st.position.set(-2.1, 0.9, z); real.add(st); });
+
+  // wheels
+  var wheels = [];
+  [[1.38, 0.92], [1.38, -0.92], [-1.38, 0.92], [-1.38, -0.92]].forEach(function (w) {
+    var g = new THREE.Group();
+    var arch = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.55, 0.05, 32), trimMat);
+    arch.rotation.x = Math.PI / 2; arch.position.z = w[1] > 0 ? -0.025 : 0.025; // dark wheel-well disc, does not spin
+    var spin = new THREE.Group();
+    spin.add(new THREE.Mesh(new THREE.TorusGeometry(0.33, 0.14, 18, 40), tireMat));
+    var rim = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.3, 0.14, 32), rimMat); rim.rotation.x = Math.PI / 2; spin.add(rim);
+    for (var i = 0; i < 5; i++) {
+      var sp = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.075, 0.06), trimMat);
+      sp.position.z = w[1] > 0 ? 0.075 : -0.075; sp.rotation.z = i * Math.PI / 5; spin.add(sp);
+    }
+    var cap = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, 0.16, 16), new THREE.MeshBasicMaterial({ color: CYAN })); cap.rotation.x = Math.PI / 2; spin.add(cap);
+    var ringAcc = new THREE.Mesh(new THREE.TorusGeometry(0.3, 0.012, 8, 40), new THREE.MeshBasicMaterial({ color: CYAN })); ringAcc.position.z = w[1] > 0 ? 0.08 : -0.08; spin.add(ringAcc);
+    g.add(arch); g.add(spin); g.position.set(w[0], 0.45, w[1] > 0 ? 0.93 : -0.93);
+    real.add(g); wheels.push(spin);
+  });
+
+  // lights
+  var lightMat = new THREE.MeshBasicMaterial({ color: 0xe9fdff });
+  var drlMat = new THREE.MeshBasicMaterial({ color: CYAN });
+  var tailMat = new THREE.MeshBasicMaterial({ color: 0xff2a55 });
+  [-0.6, 0.6].forEach(function (z) {
+    var h = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.08, 0.38), lightMat); h.position.set(2.31, 0.58, z); real.add(h);
+  });
+  var drl = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.025, 1.45), drlMat); drl.position.set(2.32, 0.51, 0); real.add(drl);
+  var tail = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.06, 1.5), tailMat); tail.position.set(-2.29, 0.68, 0); real.add(tail);
+  var beamsReal = [];
+  [-0.6, 0.6].forEach(function (z) {
+    var g = new THREE.ConeGeometry(0.5, 2.8, 24, 1, true); g.rotateZ(Math.PI / 2); g.translate(1.4, 0, 0);
+    var m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: 0xbff4ff, transparent: true, opacity: 0.09, side: THREE.DoubleSide, depthWrite: false, blending: THREE.AdditiveBlending }));
+    m.position.set(2.32, 0.58, z); m.rotation.z = -0.07; real.add(m); beamsReal.push(m);
+  });
+
+  // soft contact shadow
+  var shadowCv = document.createElement("canvas"); shadowCv.width = shadowCv.height = 128;
+  (function () { var c = shadowCv.getContext("2d"), g = c.createRadialGradient(64, 64, 4, 64, 64, 62); g.addColorStop(0, "rgba(0,0,0,.75)"); g.addColorStop(1, "rgba(0,0,0,0)"); c.fillStyle = g; c.fillRect(0, 0, 128, 128); })();
+  var shadow = new THREE.Mesh(new THREE.PlaneGeometry(6.4, 3.4), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(shadowCv), transparent: true, depthWrite: false }));
+  shadow.rotation.x = -Math.PI / 2; shadow.position.y = 0.012; real.add(shadow);
+  // cyan under-glow on the floor
+  var underglow = new THREE.Mesh(new THREE.PlaneGeometry(5.2, 2.6), new THREE.MeshBasicMaterial({ color: CYAN, transparent: true, opacity: 0.16, depthWrite: false, blending: THREE.AdditiveBlending, map: new THREE.CanvasTexture(shadowCv) }));
+  underglow.rotation.x = -Math.PI / 2; underglow.position.y = 0.02; real.add(underglow);
+
+  real.position.y = -0.62; // sit on the floor grid
+  real.visible = false;
+
+  // ---------- wireframe <-> real sweep ----------
+  var planeReal = new THREE.Plane(new THREE.Vector3(-1, 0, 0), -6);  // keeps x <= c
+  var planeRobot = new THREE.Plane(new THREE.Vector3(1, 0, 0), 6);   // keeps x >= c
+  function clipAll(root, plane) {
+    root.traverse(function (o) {
+      if (!o.material) return;
+      (Array.isArray(o.material) ? o.material : [o.material]).forEach(function (m) { m.clippingPlanes = [plane]; m.needsUpdate = true; });
+    });
+  }
+  clipAll(real, planeReal); clipAll(car, planeRobot);
+  var mode = "robot", blend = 0, manual = false;
+
+  var modes = document.createElement("div");
+  modes.className = "hero3d-modes";
+  modes.innerHTML = '<button type="button" data-mode="robot" aria-pressed="true">ROBOT</button><button type="button" data-mode="car" aria-pressed="false">REAL CAR</button>';
+  host.appendChild(modes);
+  function setMode(m, byUser) {
+    mode = m; if (byUser) manual = true;
+    Array.prototype.forEach.call(modes.children, function (b) { b.setAttribute("aria-pressed", b.dataset.mode === m ? "true" : "false"); });
+  }
+  modes.addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) setMode(b.dataset.mode, true); });
+  // soft-light rig for the physical materials
+  scene.add(new THREE.AmbientLight(0xffffff, 0.35));
+  var key = new THREE.DirectionalLight(0xffffff, 2.2); key.position.set(4, 7, 3); scene.add(key);
+
   // ---------- timeline ----------
   // seconds: 0-1.6 exploded, 1.6-4.4 assemble, 4.4-9 assembled + scan, 9-10.8 disassemble
   var LOOP = 10.8;
@@ -212,6 +350,22 @@
     var sc = reduced ? 0 : Math.min(window.scrollY || 0, 1100); // scroll-driven: the robot turns and pulls back as you scroll
     car.rotation.y = yaw + sc * 0.0034; floor.rotation.y = (yaw + sc * 0.0034) * 0.5; dots.rotation.y = yaw * 0.3 + sc * 0.0012;
     car.scale.setScalar(1 - Math.min(sc / 1100, 1) * 0.18);
+    real.rotation.y = car.rotation.y; real.scale.copy(car.scale);
+
+    // auto demo: robot -> real car -> robot, until the visitor picks a mode
+    if (!manual && !reduced) { var cyc = clock.elapsedTime % 21.6; var want = (cyc >= 7.6 && cyc < 18.8) ? "car" : "robot"; if (want !== mode) setMode(want, false); }
+    var goal = mode === "car" ? 1 : 0;
+    blend += Math.sign(goal - blend) * Math.min(Math.abs(goal - blend), dt / 1.4);
+    var sw = ease(clamp(blend)) * 12 - 6;
+    planeReal.constant = sw; planeRobot.constant = -sw;
+    real.visible = blend > 0.001; car.visible = blend < 0.999; beam.visible = beam.visible && car.visible;
+
+    // real car life: spinning wheels, suspension, pulsing lights
+    wheels.forEach(function (w) { w.rotation.z -= dt * 3.2; });
+    real.position.y = -0.62 + Math.sin(clock.elapsedTime * 2.1) * 0.012;
+    var lp = 0.8 + 0.2 * Math.sin(clock.elapsedTime * 3);
+    beamsReal.forEach(function (b) { b.material.opacity = 0.03 + 0.025 * lp; });
+    drlMat.color.setHex(CYAN).multiplyScalar(0.7 + 0.5 * lp);
     camera.position.y = 5.4 * (1 + tilt);
     camera.lookAt(0, 0.9, 0);
 
@@ -220,7 +374,7 @@
     for (var i = 0; i < N; i++) { pa.array[i * 3 + 1] += Math.sin(clock.elapsedTime + seeds[i]) * 0.002; }
     pa.needsUpdate = true;
 
-    var st = stateAt(T);
+    var st = blend > 0.5 ? (blend > 0.98 ? "REAL CAR / RENDERED" : "RENDERING...") : stateAt(T);
     if (st !== lastState) { stateEl.textContent = st; lastState = st; }
     renderer.render(scene, camera);
   }

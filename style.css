@@ -669,3 +669,12 @@ body:not(.theme-dark) .cursor-ring{mix-blend-mode:normal;border-color:#0b8fb8}
 @keyframes underline{50%{width:190px}}
 
 @media(prefers-reduced-motion:reduce){body:after,.hero-orbit .ring,.circuit-divider .cd-flow,.deco-shape span,.section-heading h2:after,.team-heading h2:after{animation:none!important}}
+
+
+/* hero 3D mode switch */
+.hero3d-modes{position:absolute;right:14px;top:13px;z-index:5;display:flex;border:1px solid #22d3ee66;background:#050913e6;box-shadow:0 0 14px #22d3ee22}
+.hero3d-modes button{font:9px var(--mono);letter-spacing:1.2px;color:#8fa3c4;background:transparent;border:0;padding:7px 10px;cursor:pointer;transition:background .2s,color .2s}
+.hero3d-modes button+button{border-left:1px solid #22d3ee44}
+.hero3d-modes button:hover{color:#e8f1ff}
+.hero3d-modes button[aria-pressed="true"]{background:#22d3ee;color:#03101a;font-weight:700}
+@media(max-width:460px){.hero3d-caption{font-size:8px;padding:6px 8px}.hero3d-modes button{padding:6px 7px;font-size:8px}}
