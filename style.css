@@ -598,3 +598,74 @@ body:not(.theme-dark) .activity-card{color:#e8f1ff}
 @media(prefers-reduced-motion:reduce){.hero-art,.activity-card,.member-avatar:before,.aurora i,.marquee-track,.closing-symbol{animation:none!important}.fx{opacity:1;translate:none}}
 .closing-symbol{right:2%!important;top:-10px!important;opacity:.5;z-index:0}
 .closing-section h2,.closing-section .button{position:relative;z-index:1}
+
+
+/* ==========================================================
+   v4 — DECORATIVE MOTION LAYER
+   particles · orbit rings · circuit dividers · floating shapes
+   HUD corners · reverse ticker · cursor ring · film grain
+   ========================================================== */
+.deco-particles{position:fixed;inset:0;z-index:0;pointer-events:none}
+body:after{content:"";position:fixed;inset:-50%;z-index:1500;pointer-events:none;opacity:.055;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>");animation:grain 1.2s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-2%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
+
+/* hero watermark + orbit */
+.hero:before{content:"TMMV";position:absolute;right:-2%;bottom:-9%;font:700 clamp(160px,26vw,420px)/1 var(--display);letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1.5px #22d3ee26;pointer-events:none;z-index:0;white-space:nowrap}
+body:not(.theme-dark) .hero:before{-webkit-text-stroke-color:#0b8fb826}
+.hero-grid{position:relative;z-index:2}
+.hero-orbit{position:absolute;pointer-events:none;z-index:1}
+.hero-orbit .ring{position:absolute;border-radius:50%;display:block}
+.hero-orbit .r1{inset:0;border:1px dashed #22d3ee55;animation:spin 46s linear infinite}
+.hero-orbit .r2{inset:7%;border:1px solid #8b6bff44;animation:spin 32s linear infinite reverse}
+.hero-orbit .r3{inset:-6%;border:1px dotted #22d3ee38;animation:spin 70s linear infinite}
+.hero-orbit .r4{inset:15%;border:2px solid transparent;border-top-color:#22d3ee;border-right-color:#22d3ee33;filter:drop-shadow(0 0 8px #22d3ee);animation:spin 9s linear infinite;opacity:.7}
+.hero-orbit .ring b{position:absolute;left:50%;top:-5px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:#22d3ee;box-shadow:0 0 14px 3px #22d3ee}
+.hero-orbit .r2 b{background:#8b6bff;box-shadow:0 0 14px 3px #8b6bff}
+.hero-orbit .ring b.b2{top:auto;bottom:-5px;background:#ff4fa3;box-shadow:0 0 14px 3px #ff4fa3}
+.hero-orbit .r3 b{width:6px;height:6px;margin-left:-3px;top:-3px}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* circuit dividers */
+.circuit-divider{display:block;width:100%;height:clamp(28px,4.2vw,60px);position:relative;z-index:2;overflow:visible}
+.circuit-divider path{fill:none;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.circuit-divider .cd-base{stroke:var(--orange);stroke-width:1.4;opacity:.28}
+.circuit-divider .cd-flow{stroke:var(--orange);stroke-width:2.4;stroke-dasharray:90 620;stroke-linecap:round;filter:drop-shadow(0 0 6px var(--orange));animation:flow 5.5s linear infinite}
+.circuit-divider circle{fill:var(--paper);stroke:var(--orange);stroke-width:1.5;vector-effect:non-scaling-stroke}
+@keyframes flow{from{stroke-dashoffset:710}to{stroke-dashoffset:0}}
+
+/* floating shapes */
+.deco-shape{position:absolute;pointer-events:none;z-index:0;opacity:.34;will-change:transform}
+.deco-shape.is-cyan{color:var(--orange)}.deco-shape.is-violet{color:var(--olive)}
+.deco-shape span{display:block;width:100%;height:100%;animation:bob 11s ease-in-out infinite}
+.deco-shape svg{width:100%;height:100%;display:block;filter:drop-shadow(0 0 10px currentColor)}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-16px) rotate(14deg)}}
+@media(max-width:680px){.deco-shape{opacity:.2;transform:scale(.6)!important}.hero-orbit .r3{display:none}}
+
+/* HUD corner brackets */
+.hud-c{position:absolute;inset:9px;pointer-events:none;opacity:.35;transition:opacity .3s,inset .3s;z-index:3;
+  --c:var(--orange);
+  background:
+    linear-gradient(var(--c),var(--c)) 0 0/14px 1.5px,linear-gradient(var(--c),var(--c)) 0 0/1.5px 14px,
+    linear-gradient(var(--c),var(--c)) 100% 0/14px 1.5px,linear-gradient(var(--c),var(--c)) 100% 0/1.5px 14px,
+    linear-gradient(var(--c),var(--c)) 0 100%/14px 1.5px,linear-gradient(var(--c),var(--c)) 0 100%/1.5px 14px,
+    linear-gradient(var(--c),var(--c)) 100% 100%/14px 1.5px,linear-gradient(var(--c),var(--c)) 100% 100%/1.5px 14px;
+  background-repeat:no-repeat}
+.member-card:hover .hud-c,.work-item:hover .hud-c,.activity-card:hover .hud-c,.stat:hover .hud-c{opacity:1;inset:5px}
+.member-card.leader .hud-c{--c:var(--olive)}
+
+/* second ticker */
+.marquee-rev{border-top:0;background:linear-gradient(90deg,#1a1060cc,#08243acc,#1a1060cc);padding:10px 0}
+.marquee-rev .marquee-track{animation-direction:reverse;animation-duration:52s;font-size:clamp(13px,1.6vw,19px);letter-spacing:5px;-webkit-text-stroke:0;color:#7dd3fc99}
+.marquee-rev .marquee-track span:nth-child(3n){color:#c4b5ff}
+
+/* cursor ring */
+.cursor-ring{position:fixed;left:0;top:0;width:34px;height:34px;border-radius:50%;border:1.5px solid #22d3ee;z-index:2000;pointer-events:none;opacity:0;mix-blend-mode:screen;box-shadow:0 0 14px #22d3ee66,inset 0 0 10px #22d3ee33;transition:width .25s,height .25s,margin .25s,background .25s,border-color .25s}
+.cursor-ring.is-active{width:54px;height:54px;margin:-10px 0 0 -10px;background:#22d3ee14;border-color:#8b6bff}
+body:not(.theme-dark) .cursor-ring{mix-blend-mode:normal;border-color:#0b8fb8}
+
+/* sparkle line under section headings */
+.section-heading h2:after,.team-heading h2:after{content:"";display:block;height:2px;width:90px;margin-top:16px;background:linear-gradient(90deg,var(--orange),var(--olive),transparent);box-shadow:0 0 14px var(--orange);animation:underline 4s ease-in-out infinite}
+@keyframes underline{50%{width:190px}}
+
+@media(prefers-reduced-motion:reduce){body:after,.hero-orbit .ring,.circuit-divider .cd-flow,.deco-shape span,.section-heading h2:after,.team-heading h2:after{animation:none!important}}

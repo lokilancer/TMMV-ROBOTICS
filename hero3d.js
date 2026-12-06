@@ -209,7 +209,9 @@
     // camera orbit
     if (!dragging) { yaw += reduced ? 0 : (0.0032 + yawVel); yawVel *= 0.94; }
     tilt += (tiltTarget - tilt) * 0.06;
-    car.rotation.y = yaw; floor.rotation.y = yaw * 0.5; dots.rotation.y = yaw * 0.3;
+    var sc = reduced ? 0 : Math.min(window.scrollY || 0, 1100); // scroll-driven: the robot turns and pulls back as you scroll
+    car.rotation.y = yaw + sc * 0.0034; floor.rotation.y = (yaw + sc * 0.0034) * 0.5; dots.rotation.y = yaw * 0.3 + sc * 0.0012;
+    car.scale.setScalar(1 - Math.min(sc / 1100, 1) * 0.18);
     camera.position.y = 5.4 * (1 + tilt);
     camera.lookAt(0, 0.9, 0);
 
