@@ -1,97 +1,61 @@
-<p align="center"><img src="https://raw.githubusercontent.com/lokilancer/TMMV-ROBOTICS/main/assets/loki-lancer-horse.webp" width="112" alt="@Loki_Lancer blue horse logo"></p>
-
-<div align="center">
-
 # TMMV Robotics
 
-### People · Ideas · Machines
+TMMV Robotics is a student team from Thambiluvil Central College that explores robotics, programming and engineering through practical projects and team activities.
 
-A fresh student-team portfolio introducing the members, interests, projects and shared experiences of TMMV Robotics.
-
-<p>
-  <a href="https://lokilancer.github.io/TMMV-ROBOTICS"><strong>VISIT THE WEBSITE ↗</strong></a> ·
-  <a href="https://github.com/lokilancer/TMMV-ROBOTICS"><strong>VIEW SOURCE CODE</strong></a>
-</p>
-
-<p>
-  <img src="https://img.shields.io/badge/Hosting-GitHub%20Pages-292b23?style=for-the-badge&amp;logo=github" alt="Hosting: GitHub Pages">
-  <img src="https://img.shields.io/badge/Stack-HTML--CSS--JavaScript-777d4b?style=for-the-badge" alt="Stack: HTML, CSS and JavaScript">
-</p>
-
-</div>
-
----
-
-## About
-
-TMMV Robotics is a student team interested in robotics, engineering, programming and practical technology. The website is a shared space to introduce the people behind the work and document team activities.
+Website: https://lokilancer.github.io/TMMV-ROBOTICS/
 
 ## Team
 
-| Member | Role |
-|---|---|
-| Sarukshan | Team Leader |
-| Jerushan | To be assigned |
-| Shajan | To be assigned |
-| Jathuragavan | To be assigned |
-| Piravin | To be assigned |
-| Rithakzha | To be assigned |
-| Delza | To be assigned |
-| Pirarthana | To be assigned |
+The team has eight members:
 
-All eight members participated in the **T.M.M.V ICT Expo**.
+- Sarukshan — Team Leader
+- Jerushan
+- Shajan
+- Jathuragavan
+- Piravin
+- Rithakzha
+- Delza
+- Pirarthana
 
-## 2026 Activities
+All eight members took part in the T.M.M.V ICT Expo.
 
-- **Pera Bot Phase 1** — Sarukshan, Jerushan, Shajan, Jathuragavan and Rithakzha represented TMMV Robotics.
+## 2026 activities
 
-## Features
+- Pera Bot Phase 1 — Sarukshan, Jerushan, Shajan, Jathuragavan and Rithakzha represented TMMV Robotics.
 
-- Responsive desktop, tablet and mobile layout.
-- Custom animated TMMV loading screen.
-- Browser connection status indicator.
-- Mobile navigation.
-- Team member profiles and participation highlight.
-- Separate HTML, CSS and JavaScript files.
-- Reduced-motion accessibility support.
+On the website, Pera Bot Phase 1 is in the **Activities** section near the bottom of the page.
 
-## Project structure
+## What is on the website
+
+- Team introduction and member cards
+- English, Tamil and Sinhala language options
+- Light and dark themes
+- Mobile-friendly navigation
+- ICT Expo and Pera Bot Phase 1 activities
+- An animated robot-car illustration
+
+## Built with
+
+- HTML
+- CSS
+- JavaScript
+- GitHub Pages
+
+## Files
 
 ```text
-TMMV-Robotics/
-├── .github/
-│   └── workflows/
-│       └── pages.yml
-├── index.html
-├── style.css
-├── script.js
-└── README.md
+index.html
+style.css
+script.js
+assets/
+README.md
 ```
 
-## Run locally
+## Open locally
 
-Clone the repository and open `index.html` in a modern browser. No package installation or build step is required.
+Clone the repository and open `index.html` in a browser:
 
 ```bash
-git clone https://github.com/lokilancer/TMMV-Robotics.git
+git clone https://github.com/lokilancer/TMMV-ROBOTICS.git
 cd TMMV-ROBOTICS
 ```
-
-## Deployment
-
-The site is published with GitHub Pages:
-
-[https://lokilancer.github.io/TMMV-ROBOTICS/](https://lokilancer.github.io/TMMV-ROBOTICS/)
-
----
-
-<div align="center">
-
-**TMMV ROBOTICS**  
-Built with curiosity in Sri Lanka.
-
-</div>
-
----
-
-<p align="center">Made by <strong>@Loki_Lancer</strong></p>
