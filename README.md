@@ -41,6 +41,10 @@ TMMV Robotics is a student team interested in robotics, engineering, programming
 
 All eight members participated in the **T.M.M.V ICT Expo**.
 
+## 2026 Activities
+
+- **Pera Bot Phase 1** — Sarukshan, Jerushan, Shajan, Jathuragavan and Rithakzha represented TMMV Robotics.
+
 ## Features
 
 - Responsive desktop, tablet and mobile layout.

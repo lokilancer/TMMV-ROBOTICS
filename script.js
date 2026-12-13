@@ -16,6 +16,7 @@
       work3Title:"Build, test & improve",work3Body:"Exploring ideas through prototypes, testing and the process of making things work better.",
       activityEyebrow:"A SHARED EXPERIENCE",activityTitle:'Where we <em>showed up.</em>',activityType:"TEAM PARTICIPATION · EXHIBITION",
       activityBody:"All eight members of TMMV Robotics participated in the T.M.M.V ICT Expo — a shared opportunity to take part in a technology-focused event and learn together.",
+      peraBotType:"TEAM PARTICIPATION · ROBOTICS · 2026",peraBotBody:"Sarukshan, Jerushan, Shajan, Jathuragavan and Rithakzha represented TMMV Robotics in Pera Bot Phase 1.",
       closingEyebrow:"OUR NEXT IDEA STARTS WITH A QUESTION",closingTitle:'Stay curious.<br><em>Keep building.</em>',backTop:"BACK TO THE TOP ↑",
       footerTagline:"People · Ideas · Machines",footerCopy:'© <span id="year"></span> TMMV Robotics. Built with curiosity in Sri Lanka.'
     },
@@ -34,6 +35,7 @@
       work3Title:"உருவாக்குதல், சோதித்தல், மேம்படுத்துதல்",work3Body:"மாதிரிகளை உருவாக்கி, சோதித்து, மேலும் சிறப்பாகச் செயல்படச் செய்வதன் மூலம் யோசனைகளை ஆராய்தல்.",
       activityEyebrow:"பகிரப்பட்ட அனுபவம்",activityTitle:'நாங்கள் பங்கேற்ற <em>நிகழ்வு.</em>',activityType:"குழுப் பங்கேற்பு · கண்காட்சி",
       activityBody:"TMMV Robotics அணியின் எட்டு உறுப்பினர்களும் T.M.M.V ICT Expo நிகழ்வில் பங்கேற்று, தொழில்நுட்பம் சார்ந்த நிகழ்வில் ஒன்றாகக் கற்றுக்கொள்ளும் அனுபவத்தைப் பெற்றனர்.",
+      peraBotType:"குழுப் பங்கேற்பு · ரோபோட்டிக்ஸ் · 2026",peraBotBody:"Sarukshan, Jerushan, Shajan, Jathuragavan மற்றும் Rithakzha ஆகியோர் TMMV Robotics அணியின் சார்பாக Pera Bot Phase 1 நிகழ்வில் பிரதிநிதித்துவப்படுத்தினர்.",
       closingEyebrow:"எங்கள் அடுத்த யோசனை ஒரு கேள்வியுடன் தொடங்குகிறது",closingTitle:'ஆர்வத்துடன் இருங்கள்.<br><em>தொடர்ந்து உருவாக்குங்கள்.</em>',backTop:"மேலே செல்லுங்கள் ↑",
       footerTagline:"மனிதர்கள் · யோசனைகள் · இயந்திரங்கள்",footerCopy:'© <span id="year"></span> TMMV Robotics. இலங்கையில் ஆர்வத்துடன் உருவாக்கப்பட்டது.'
     },
@@ -52,6 +54,7 @@
       work3Title:"නිර්මාණය, පරීක්ෂාව සහ වැඩිදියුණු කිරීම",work3Body:"ආකෘති නිර්මාණය කිරීම, පරීක්ෂා කිරීම සහ වඩා හොඳින් ක්‍රියා කිරීමට සැලැස්වීම තුළින් අදහස් ගවේෂණය කිරීම.",
       activityEyebrow:"එකට ලැබූ අත්දැකීමක්",activityTitle:'අප සහභාගී වූ <em>අවස්ථාව.</em>',activityType:"කණ්ඩායම් සහභාගීත්වය · ප්‍රදර්ශනය",
       activityBody:"TMMV Robotics කණ්ඩායමේ සාමාජිකයන් අට දෙනාම T.M.M.V ICT Expo සඳහා සහභාගී වී තාක්ෂණය කේන්ද්‍ර කරගත් උත්සවයකට එක්ව සහභාගී වෙමින් ඉගෙන ගැනීමේ අවස්ථාව ලැබූහ.",
+      peraBotType:"කණ්ඩායම් සහභාගීත්වය · රොබෝ තාක්ෂණය · 2026",peraBotBody:"Sarukshan, Jerushan, Shajan, Jathuragavan සහ Rithakzha Pera Bot Phase 1 හිදී TMMV Robotics නියෝජනය කළහ.",
       closingEyebrow:"අපගේ ඊළඟ අදහස ප්‍රශ්නයකින් ආරම්භ වේ",closingTitle:'කුතුහලයෙන් සිටින්න.<br><em>දිගටම නිර්මාණය කරන්න.</em>',backTop:"ඉහළට යන්න ↑",
       footerTagline:"මිනිසුන් · අදහස් · යන්ත්‍ර",footerCopy:'© <span id="year"></span> TMMV Robotics. ශ්‍රී ලංකාවේ කුතුහලයෙන් නිර්මාණය කරන ලදී.'
     }

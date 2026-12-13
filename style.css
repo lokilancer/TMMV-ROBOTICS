@@ -561,6 +561,7 @@ body:not(.theme-dark) .work-item{background:linear-gradient(165deg,#fff,#eaf1fa)
 .activity-section{background:transparent!important;border:0}
 .activity-card,body.theme-dark .activity-card{position:relative;border:1.5px solid transparent;border-radius:24px;clip-path:none;
   background:linear-gradient(160deg,#0f1b3af2,#0a1226f2) padding-box,conic-gradient(from var(--ang),#22d3ee,#8b6bff,#ff4fa3,#22d3ee) border-box;animation:spin-ang 9s linear infinite;color:#e8f1ff;box-shadow:0 30px 90px -30px #8b6bff66}
+.activity-card + .activity-card{margin-top:28px}
 body:not(.theme-dark) .activity-card{color:#e8f1ff}
 .activity-content p{color:#a9b9d6!important}
 .activity-card .activity-number{font-size:64px;opacity:.25;-webkit-text-stroke:1px #22d3ee;color:transparent}
